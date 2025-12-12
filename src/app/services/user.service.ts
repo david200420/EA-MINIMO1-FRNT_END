@@ -27,6 +27,7 @@ export interface UsersResponse {
 export interface LoginResponse {
   message: string;
   user: User;
+  token?: string;
   isAdmin?: boolean;
 }
 
@@ -62,6 +63,14 @@ export class UserService {
     localStorage.setItem('currentUser', JSON.stringify(user));
   }
 
+  setToken(token: string): void {
+    localStorage.setItem('token', token);
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem('token');
+  }
+
   getCurrentUser(): User | null {
     return this.currentUser;
   }
@@ -79,7 +88,7 @@ export class UserService {
     const params = new HttpParams()
       .set('skip', skip.toString())
       .set('limit', limit.toString());
-    
+
     return this.http.get<UsersResponse>(this.apiUrl, { params });
   }
 
@@ -87,7 +96,7 @@ export class UserService {
     const params = new HttpParams()
       .set('skip', skip.toString())
       .set('limit', limit.toString());
-    
+
     return this.http.get<UsersResponse>(`${this.apiUrl}/with-inactive`, { params });
   }
 
@@ -140,13 +149,13 @@ export class UserService {
   makeUserManager(id: string): Observable<any> {
     const headers = this.getAuthHeaders();
     const url = `${this.apiUrl}/${id}/make-manager`;
-    
+
     console.log('=== MAKE MANAGER SERVICE DEBUG ===');
     console.log('URL:', url);
     console.log('Headers:', headers);
     console.log('Current user sending request:', this.currentUser);
     console.log('User role in header:', headers.get('user-role'));
-    
+
     return this.http.patch(url, {}, { headers });
   }
 
@@ -169,5 +178,6 @@ export class UserService {
   logout(): void {
     this.currentUser = null;
     localStorage.removeItem('currentUser');
+    localStorage.removeItem('token');
   }
 }

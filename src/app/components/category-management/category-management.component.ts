@@ -16,7 +16,7 @@ export class CategoryManagementComponent implements OnInit {
   filteredCategories: Category[] = [];
   loading = false;
   
-  // Paginación
+  
   currentPage = 1;
   itemsPerPage = 10;
   totalPages = 0;

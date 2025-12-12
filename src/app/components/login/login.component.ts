@@ -25,7 +25,7 @@ export class LoginComponent {
   // Mensaje de error
   loginError: string = '';
 
-  constructor(private router: Router, private userService: UserService) {}
+  constructor(private router: Router, private userService: UserService) { }
 
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
@@ -38,7 +38,10 @@ export class LoginComponent {
         if (res.user && res.user.role === 'admin') {
           // ✅ SOLO AGREGA ESTA LÍNEA - Guardar el usuario en el servicio
           this.userService.setCurrentUser(res.user);
-          
+          if (res.token) {
+            this.userService.setToken(res.token);
+          }
+
           this.router.navigate(['/home']);
         } else {
           this.loginError = 'Acceso denegado: solo administradores pueden entrar.';

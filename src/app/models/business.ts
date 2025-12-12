@@ -1,12 +1,27 @@
-import { Event } from './event';
+export interface ILocation {
+  type: string;
+  coordinates: [number, number];
+}
 
-export interface IBussines {
-  _id?: string;//CIF
+export interface IBusiness {
+  _id?: string;
   name: string;
   address?: string;
   phone?: string;
   email?: string;
-  eventos?: Event[];
-  managers?: string[];//id of that users who are managers of the business
+  location?: ILocation;
+  events?: string[]; // IDs of events
+  managers?: string[]; // IDs of managers
   active: boolean;
+  avatar?: string;
+}
+
+export interface BusinessResponse {
+  businesses: IBusiness[];
+  pagination: {
+    skip: number;
+    limit: number;
+    total: number;
+    hasMore: boolean;
+  };
 }
